@@ -22,8 +22,8 @@ const QuestionField: React.FC<QuestionFieldProps> = ({ question, register, error
   if (kind === 'choice') {
     return (
       <fieldset>
-        <legend className="label mb-3">{label}</legend>
-        <div className="flex flex-wrap gap-2.5">
+        <legend className="mb-2 text-[1.15rem] font-medium">{label}</legend>
+        <div className="choices">
           {options.map((option) => (
             <label key={option.value} className="choice">
               <input type="radio" value={option.value} {...shared} />
@@ -37,8 +37,8 @@ const QuestionField: React.FC<QuestionFieldProps> = ({ question, register, error
   }
 
   return (
-    <div className="max-w-xl">
-      <label htmlFor={name} className="label">
+    <div>
+      <label htmlFor={name} className="mb-1 block text-[1.15rem] font-medium">
         {label} {optional && <span className="font-normal text-navy-soft">Optional</span>}
       </label>
       {kind === 'select' && (

@@ -6,7 +6,7 @@ const STEPS = [
     text: 'Send the short form or call. We reply within 24 hours.',
   },
   {
-    title: 'We talk it through, free',
+    title: 'We talk it through',
     text: 'We ask how your business runs, what is outstanding and what you want to achieve.',
   },
   {
@@ -17,15 +17,17 @@ const STEPS = [
 
 const NextSteps: React.FC = () => (
   <>
-    <div className="section-top">
-      <h2>What happens after you contact us</h2>
-      <p>You will know the scope and the price before any paid work starts.</p>
+    <div className="grid-12 !gap-y-7 lg:items-baseline">
+      <h2 className="col-lead">How we begin</h2>
+      <p className="lead col-main max-w-[34em]">
+        You will know the scope and the price before any paid work starts.
+      </p>
     </div>
-    <ol className="grid gap-x-10 gap-y-7 md:grid-cols-3">
+    <ol className="mt-[clamp(48px,6vw,96px)] grid gap-x-[clamp(20px,2.2vw,32px)] md:grid-cols-3">
       {STEPS.map(({ title, text }) => (
-        <li key={title} className="border-t-2 border-navy pt-5">
+        <li key={title} className="border-t border-navy-line py-8 md:pb-0 md:pr-6">
           <h3>{title}</h3>
-          <p className="mt-2 text-navy-soft">{text}</p>
+          <p className="mt-4 max-w-[24em] text-navy-soft">{text}</p>
         </li>
       ))}
     </ol>

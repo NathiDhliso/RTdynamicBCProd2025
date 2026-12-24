@@ -31,10 +31,10 @@ const MobileCtaBar: React.FC = () => {
         isVisible ? 'visible translate-y-0' : 'invisible translate-y-full'
       )}
     >
-      <a href={CONTACT.phone.href} className="btn btn-outline px-5">
+      <a href={CONTACT.phone.href} className="btn btn-outline !min-h-[52px] !px-6">
         Call
       </a>
-      <Link to={consultationLink()} className="btn flex-1 px-3">
+      <Link to={consultationLink()} className="btn !min-h-[52px] flex-1 !px-3">
         {CTA.consultation}
       </Link>
     </div>

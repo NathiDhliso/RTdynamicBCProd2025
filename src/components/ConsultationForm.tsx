@@ -4,7 +4,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { FormError, SendError } from '@/components/FormErrors';
 import { SubmitError, submitForm } from '@/lib/api';
 import { consultationSchema, fieldRule, type ConsultationData } from '@/lib/schemas';
-import { CONTACT, SERVICES } from '@/lib/site';
+import { CONTACT, CTA, SERVICES } from '@/lib/site';
 
 const rules = consultationSchema.shape;
 
@@ -52,8 +52,8 @@ const ConsultationForm: React.FC = () => {
 
   if (sent) {
     return (
-      <div ref={sentRef} tabIndex={-1} className="form-card space-y-4 self-start">
-        <h3 className="text-2xl">Thank you, {sent.name.trim()}. We have your request.</h3>
+      <div ref={sentRef} tabIndex={-1} className="form-card space-y-5">
+        <h3>Thank you, {sent.name.trim()}. We have your request.</h3>
         <p>
           We will reply to {sent.email.trim()} within 24 hours
           {sent.topic && ` about ${sent.topic.toLowerCase()}`}.
@@ -67,7 +67,7 @@ const ConsultationForm: React.FC = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="form-card grid gap-5 self-start sm:grid-cols-2">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="form-card grid gap-x-8 gap-y-9 sm:grid-cols-2">
       <div className="sm:col-span-2">
         <label htmlFor="topic" className="label">What do you need help with?</label>
         <select id="topic" className="field" {...register('topic')}>
@@ -104,11 +104,11 @@ const ConsultationForm: React.FC = () => {
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="note" className="label">
-          Anything we should know? <span className="font-normal text-navy-soft">Optional</span>
+          Anything we should know? (optional)
         </label>
         <textarea
           id="note"
-          rows={3}
+          rows={2}
           placeholder={hint}
           className="field"
           aria-invalid={!!errors.note}
@@ -118,10 +118,10 @@ const ConsultationForm: React.FC = () => {
         <FormError id="note-error" message={errors.note?.message} />
       </div>
       <SendError message={sendError} className="sm:col-span-2" />
-      <button type="submit" disabled={isSubmitting} className="btn sm:col-span-2">
-        {isSubmitting ? 'Sending…' : 'Request my free consultation'}
+      <button type="submit" disabled={isSubmitting} className="btn mt-2 max-sm:w-full sm:justify-self-start">
+        {isSubmitting ? 'Sending…' : CTA.consultation}
       </button>
-      <p className="text-[0.95rem] text-navy-soft sm:col-span-2">
+      <p className="small self-center sm:mt-2">
         We only use your details to reply and to provide our services.
       </p>
     </form>

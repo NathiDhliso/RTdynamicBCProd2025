@@ -80,13 +80,13 @@ const QuestionnairePage: React.FC = () => {
   if (sent) {
     return (
       <section className="wrap page-intro">
-        <h1 ref={headingRef} tabIndex={-1}>Thank you, {sent.contactName}. We have your answers.</h1>
-        <p>We will review them and send recommendations to {sent.email} within 24 hours.</p>
-        <p>
+        <h1 ref={headingRef} tabIndex={-1} className="max-w-[12em]">Thank you, {sent.contactName}. We have your answers.</h1>
+        <p className="lead mt-8">We will review them and send recommendations to {sent.email} within 24 hours.</p>
+        <p className="lead mt-3">
           Need an answer sooner? Call{' '}
           <a href={CONTACT.phone.href} className="link">{CONTACT.phone.label}</a>, {CONTACT.hours}.
         </p>
-        <button type="button" onClick={startAgain} className="btn btn-outline mt-9">
+        <button type="button" onClick={startAgain} className="btn btn-outline mt-10">
           Fill it in for another business
         </button>
       </section>
@@ -94,35 +94,37 @@ const QuestionnairePage: React.FC = () => {
   }
 
   return (
-    <section className="wrap max-w-4xl py-10 sm:py-16">
-      <h1 className="text-[clamp(2rem,1.4rem+2.2vw,3rem)]">Business Health Check</h1>
-      {current === 0 && (
-        <p className="mt-4 max-w-[36em] text-lg text-navy-soft">
-          It takes 12 to 16 short questions, most of them multiple choice. We review your answers and send
-          recommendations within 24 hours.
-        </p>
-      )}
-
-      <div className="form-card mt-8">
-        <p className="text-[0.95rem] text-navy-soft">
-          Step {current + 1} of {steps.length}
-        </p>
-        <div className="mt-2.5 flex gap-1.5" aria-hidden="true">
-          {steps.map(({ title }, index) => (
-            <span key={title} className={`h-1 flex-1 ${index <= current ? 'bg-navy' : 'bg-navy-tint'}`} />
-          ))}
+    <section className="section-pale">
+      <div className="wrap grid-12 py-[clamp(56px,7vw,112px)]">
+        <div className="col-lead lg:sticky lg:top-[136px] lg:self-start">
+          <h1 className="!text-[clamp(2.2rem,1.55rem+2.2vw,3.6rem)] !leading-[1.08]">Business Health Check</h1>
+          <p className={`lead mt-7 max-w-[25em] ${current > 0 ? 'max-lg:hidden' : ''}`}>
+            It takes 12 to 16 short questions, most of them multiple choice. We review your answers and send
+            recommendations within 24 hours.
+          </p>
         </div>
-        <h2 ref={headingRef} tabIndex={-1} className="mb-8 mt-6 text-[clamp(1.5rem,1.3rem+0.8vw,2rem)]">
-          {steps[current].title}
-        </h2>
-        <QuestionStep
-          key={steps[current].title}
-          step={steps[current]}
-          isLast={isLast}
-          sendError={isLast ? sendError : ''}
-          onBack={current > 0 ? () => goToStep(current - 1) : undefined}
-          onDone={isLast ? send : () => goToStep(current + 1)}
-        />
+
+        <div className="form-card col-main">
+          <div className="flex gap-2" aria-hidden="true">
+            {steps.map(({ title }, index) => (
+              <span key={title} className={`h-px flex-1 ${index <= current ? 'bg-navy shadow-[0_1px_0_0_#0A2342]' : 'bg-navy-line'}`} />
+            ))}
+          </div>
+          <p className="small mt-4">
+            Step {current + 1} of {steps.length}
+          </p>
+          <h2 ref={headingRef} tabIndex={-1} className="mb-12 mt-8 !text-[clamp(1.8rem,1.5rem+1vw,2.5rem)]">
+            {steps[current].title}
+          </h2>
+          <QuestionStep
+            key={steps[current].title}
+            step={steps[current]}
+            isLast={isLast}
+            sendError={isLast ? sendError : ''}
+            onBack={current > 0 ? () => goToStep(current - 1) : undefined}
+            onDone={isLast ? send : () => goToStep(current + 1)}
+          />
+        </div>
       </div>
     </section>
   );

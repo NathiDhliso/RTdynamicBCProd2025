@@ -18,7 +18,8 @@ export default {
         danger: '#A3262B',
       },
       fontFamily: {
-        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Albert Sans"', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
       },
     },
   },

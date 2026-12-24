@@ -8,9 +8,9 @@ const NotFoundPage: React.FC = () => {
 
   return (
     <section className="wrap page-intro">
-      <h1>We could not find that page</h1>
-      <p>The link may be old or mistyped. You can start again from the home page.</p>
-      <div className="mt-9 flex flex-wrap gap-3.5">
+      <h1 className="max-w-[11em]">We could not find that page</h1>
+      <p className="lead mt-8">The link may be old or mistyped. You can start again from the home page.</p>
+      <div className="mt-10 flex flex-wrap gap-4">
         <Link to="/" className="btn">Go to the home page</Link>
         <Link to={consultationLink()} className="btn btn-outline">{CTA.consultation}</Link>
       </div>

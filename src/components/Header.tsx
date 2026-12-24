@@ -44,23 +44,15 @@ const Header: React.FC = () => {
         (isScrolled || isMenuOpen) && 'bg-navy-pale'
       )}
     >
-      <div className="wrap flex h-[76px] items-center gap-8">
-        <Link to="/" className="mr-auto flex items-center gap-3 font-semibold leading-tight">
-          <img src="/logo-mark.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full" />
-          <span>
-            RT Dynamic
-            <span className="block text-[0.82rem] font-normal text-navy-soft">Business Consulting</span>
-          </span>
-        </Link>
-
-        <nav aria-label="Main" className="hidden gap-7 lg:flex">
+      <div className="wrap grid h-[88px] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
+        <nav aria-label="Main" className="hidden gap-5 text-[0.94rem] lg:flex xl:gap-9 xl:text-base">
           {NAVIGATION.map((item) => (
             <NavLink
               key={item.href}
               to={item.href}
               className={({ isActive }) =>
                 clsx(
-                  'underline-offset-8 transition-colors duration-200 hover:text-navy',
+                  'whitespace-nowrap decoration-1 underline-offset-[10px] transition-colors duration-300 hover:text-navy',
                   isActive ? 'text-navy underline' : 'text-navy-soft'
                 )
               }
@@ -69,35 +61,54 @@ const Header: React.FC = () => {
             </NavLink>
           ))}
         </nav>
-        <a href={CONTACT.phone.href} className="hidden text-navy-soft hover:text-navy md:block">
-          {CONTACT.phone.label}
-        </a>
-        <Link to={consultationLink()} className="btn hidden min-h-[44px] px-[18px] py-2 md:inline-flex">
-          {CTA.consultation}
+
+        <Link to="/" className="flex items-center gap-3.5 max-lg:order-first">
+          <img src="/logo-mark.webp" alt="" width={46} height={46} className="h-[46px] w-[46px] rounded-full" />
+          <span className="font-serif text-[1.5rem] leading-none tracking-[-0.01em]">
+            RT Dynamic
+            <span className="mt-1.5 block font-sans text-[0.8rem] tracking-[0.01em] text-navy-soft">
+              Business Consulting
+            </span>
+          </span>
         </Link>
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-menu"
-          className="min-h-[44px] rounded border border-navy-line px-4 text-base font-medium lg:hidden"
-        >
-          {isMenuOpen ? 'Close' : 'Menu'}
-        </button>
+
+        <div className="flex items-center justify-end gap-8 text-[0.94rem] xl:text-base">
+          <a
+            href={CONTACT.phone.href}
+            className="hidden whitespace-nowrap text-navy-soft transition-colors duration-300 hover:text-navy xl:block"
+          >
+            {CONTACT.phone.label}
+          </a>
+          <Link
+            to={consultationLink()}
+            className="btn hidden !min-h-[46px] whitespace-nowrap !px-6 !py-2 md:inline-flex"
+          >
+            {CTA.consultation}
+          </Link>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            className="min-h-[46px] pl-3 font-medium underline decoration-1 underline-offset-[7px] lg:hidden"
+          >
+            {isMenuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
 
       {isMenuOpen && (
-        <nav id="mobile-menu" aria-label="Main" className="wrap pb-6 lg:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="wrap pb-8 lg:hidden">
           {NAVIGATION.map((item) => (
             <NavLink
               key={item.href}
               to={item.href}
-              className="flex min-h-[50px] items-center border-b border-navy-rule aria-[current=page]:font-semibold"
+              className="flex min-h-[64px] items-center border-b border-navy-rule font-serif text-[1.5rem] font-light aria-[current=page]:font-normal"
             >
               {item.name}
             </NavLink>
           ))}
-          <Link to={consultationLink()} className="btn mt-5 w-full">
+          <Link to={consultationLink()} className="btn mt-8 w-full">
             {CTA.consultation}
           </Link>
         </nav>

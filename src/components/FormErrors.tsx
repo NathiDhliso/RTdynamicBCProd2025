@@ -13,7 +13,7 @@ export const FormError: React.FC<{ id: string; message?: string }> = ({ id, mess
 export const SendError: React.FC<{ message: string; className?: string }> = ({ message, className }) => (
   <div role="alert" className={clsx(className, !message && 'hidden')}>
     {message && (
-      <p className="rounded border border-danger px-4 py-3 text-danger">
+      <p className="border-l-2 border-danger py-1 pl-5 text-danger">
         {message} You can also call{' '}
         <a href={CONTACT.phone.href} className="font-semibold underline">{CONTACT.phone.label}</a> or email{' '}
         <a href={CONTACT.email.href} className="font-semibold underline">{CONTACT.email.label}</a>.

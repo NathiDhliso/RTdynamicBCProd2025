@@ -11,38 +11,44 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-navy-tint text-base text-navy-soft">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
-        <div>
-          <p className="font-semibold text-navy">RT Dynamic Business Consulting</p>
-          <p className="mt-2 max-w-[18rem]">Chartered accountants in Midrand, South Africa.</p>
+      <div className="wrap grid-12 pb-20 pt-[clamp(72px,8vw,120px)]">
+        <div className="col-lead">
+          <p className="font-serif text-[1.9rem] font-light leading-[1.2] tracking-[-0.015em] text-navy">
+            RT Dynamic
+            <br />
+            Business Consulting
+          </p>
+          <p className="mt-5">Chartered accountants in Midrand, South Africa.</p>
         </div>
-        <ul>
-          {SERVICES.map((service) => (
-            <li key={service.id}>
-              <Link to={`/services#${service.id}`} className={linkClass}>{service.title}</Link>
+        <div className="col-main -mt-1.5 grid gap-x-[clamp(20px,2.2vw,32px)] gap-y-10 grid-cols-2 sm:grid-cols-[1fr_1fr_1.25fr]">
+          <ul>
+            {SERVICES.map((service) => (
+              <li key={service.id}>
+                <Link to={`/services#${service.id}`} className={linkClass}>{service.title}</Link>
+              </li>
+            ))}
+          </ul>
+          <ul>
+            <li><Link to="/about" className={linkClass}>About us</Link></li>
+            <li><Link to="/questionnaire" className={linkClass}>Business Health Check</Link></li>
+            <li><Link to="/#faq" className={linkClass}>Common questions</Link></li>
+            <li><Link to="/contact" className={linkClass}>Contact</Link></li>
+          </ul>
+          <ul className="max-sm:col-span-2">
+            <li>
+              <a href={CONTACT.phone.href} className={linkClass}>{CONTACT.phone.label}</a>
+              <br />
+              <a href={CONTACT.secondPhone.href} className={linkClass}>{CONTACT.secondPhone.label}</a>
             </li>
-          ))}
-        </ul>
-        <ul>
-          <li><Link to="/about" className={linkClass}>About us</Link></li>
-          <li><Link to="/questionnaire" className={linkClass}>Business Health Check</Link></li>
-          <li><Link to="/#faq" className={linkClass}>Common questions</Link></li>
-          <li><Link to="/contact" className={linkClass}>Contact</Link></li>
-        </ul>
-        <ul>
-          <li>
-            <a href={CONTACT.phone.href} className={linkClass}>{CONTACT.phone.label}</a>
-            {' / '}
-            <a href={CONTACT.secondPhone.href} className={linkClass}>{CONTACT.secondPhone.label}</a>
-          </li>
-          <li><a href={CONTACT.email.href} className={linkClass}>{CONTACT.email.label}</a></li>
-          <li className="py-1.5">{CONTACT.address.label}</li>
-          <li className="py-1.5">{CONTACT.hours}</li>
-        </ul>
+            <li><a href={CONTACT.email.href} className={linkClass}>{CONTACT.email.label}</a></li>
+            <li className="py-1.5">{CONTACT.address.label}</li>
+            <li className="py-1.5">{CONTACT.hours}</li>
+          </ul>
+        </div>
       </div>
 
       {/* The extra space on phones keeps this clear of the fixed action bar */}
-      <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-navy/15 pb-28 pt-5 text-[0.95rem] md:pb-6">
+      <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-navy/15 pb-28 pt-6 text-[0.94rem] md:pb-8">
         <p className="mr-auto">&copy; {new Date().getFullYear()} RT Dynamic Business Consulting</p>
         <button type="button" onClick={() => setOpenModal('privacy')} className={linkClass}>Privacy policy</button>
         <button type="button" onClick={() => setOpenModal('terms')} className={linkClass}>Terms of service</button>

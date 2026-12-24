@@ -32,7 +32,7 @@ const QuestionStep: React.FC<QuestionStepProps> = ({ step, isLast, sendError, on
   const asked = step.questions.filter((question) => question.when?.(answers) ?? true);
 
   return (
-    <form onSubmit={handleSubmit(onDone)} noValidate className="space-y-9">
+    <form onSubmit={handleSubmit(onDone)} noValidate className="space-y-14">
       {asked.map((question) => (
         <QuestionField
           key={question.name}
@@ -42,7 +42,7 @@ const QuestionStep: React.FC<QuestionStepProps> = ({ step, isLast, sendError, on
         />
       ))}
       <SendError message={sendError} />
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-4">
         <button type="submit" disabled={isSubmitting} className="btn max-sm:order-1 max-sm:w-full sm:order-2">
           {isSubmitting ? 'Sending…' : isLast ? 'Get my recommendations' : 'Continue'}
         </button>
@@ -53,7 +53,7 @@ const QuestionStep: React.FC<QuestionStepProps> = ({ step, isLast, sendError, on
         )}
       </div>
       {isLast && (
-        <p className="text-[0.95rem] text-navy-soft">
+        <p className="small">
           We only use your details to reply and to provide our services.
         </p>
       )}

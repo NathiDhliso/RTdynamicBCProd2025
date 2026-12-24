@@ -5,7 +5,7 @@ import NextSteps from '@/components/NextSteps';
 const ContactPage: React.FC = () => (
   <>
     <ContactSection heading="h1" />
-    <section className="section border-t border-navy-rule">
+    <section className="section section-pale">
       <div className="wrap">
         <NextSteps />
       </div>

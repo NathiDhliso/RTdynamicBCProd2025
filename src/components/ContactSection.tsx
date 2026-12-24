@@ -1,39 +1,52 @@
 import React from 'react';
+import { clsx } from 'clsx';
 import ConsultationForm from '@/components/ConsultationForm';
 import { CONTACT } from '@/lib/site';
 
+interface ContactSectionProps {
+  heading?: 'h1' | 'h2';
+  pale?: boolean;
+}
+
 /** The consultation form with the other ways to get in touch. Ends every main page. */
-const ContactSection: React.FC<{ heading?: 'h1' | 'h2' }> = ({ heading: Heading = 'h2' }) => (
-  <section id="contact" className="py-[clamp(72px,8.5vw,124px)]">
+const ContactSection: React.FC<ContactSectionProps> = ({ heading: Heading = 'h2', pale = false }) => (
+  <section id="contact" className={clsx('section', pale ? 'section-pale' : 'bg-navy-ground')}>
     {/* On phones the form comes straight after the heading, before the phone number and address */}
-    <div className="wrap grid gap-x-20 gap-y-8 md:grid-cols-[5fr_6fr] md:grid-rows-[auto_1fr]">
-      <div>
-        <Heading>Tell us what you need. The first consultation is free.</Heading>
-        <p className="mt-5 text-lg text-navy-soft">
-          It takes a name, an email address and a topic. We reply within 24 hours.
+    <div className="wrap grid-12 lg:grid-rows-[auto_1fr]">
+      <div className="col-lead">
+        <Heading className="!text-[clamp(2.2rem,1.55rem+2.2vw,3.6rem)]">Tell us what you need</Heading>
+        <p className="lead mt-7 max-w-[24em] [text-wrap:balance]">
+          The first consultation is free. We reply within 24 hours.
         </p>
       </div>
-      <div className="grid md:col-start-2 md:row-span-2 md:row-start-1">
+      <div className="col-main lg:row-span-2 lg:row-start-1">
         <ConsultationForm />
       </div>
-      <div className="text-navy-soft">
-        <p>Rather speak to someone now?</p>
-        <a href={CONTACT.phone.href} className="block text-[1.7rem] font-medium tracking-tight text-navy">
-          {CONTACT.phone.label}
-        </a>
-        <p>
-          or <a href={CONTACT.secondPhone.href} className="link">{CONTACT.secondPhone.label}</a>
-        </p>
-        <p className="mt-4">
-          <a href={CONTACT.email.href} className="link">{CONTACT.email.label}</a>
-          <br />
-          <a href={CONTACT.address.href} target="_blank" rel="noopener noreferrer" className="link">
-            {CONTACT.address.label}
-          </a>
-          <br />
-          {CONTACT.hours}
-        </p>
-      </div>
+      <dl className="grid content-start gap-6 max-lg:mt-6 lg:col-span-5 lg:pt-6">
+        <div>
+          <dt className="small">Telephone</dt>
+          <dd className="mt-1">
+            <a href={CONTACT.phone.href} className="font-serif text-[1.9rem] font-light leading-tight tracking-[-0.01em] [font-variant-numeric:lining-nums]">
+              {CONTACT.phone.label}
+            </a>
+            <br />
+            <a href={CONTACT.secondPhone.href} className="link">{CONTACT.secondPhone.label}</a>
+          </dd>
+        </div>
+        <div>
+          <dt className="small">Email</dt>
+          <dd className="mt-1"><a href={CONTACT.email.href} className="link">{CONTACT.email.label}</a></dd>
+        </div>
+        <div>
+          <dt className="small">Office</dt>
+          <dd className="mt-1">
+            <a href={CONTACT.address.href} target="_blank" rel="noopener noreferrer" className="link">
+              {CONTACT.address.label}
+            </a>
+            <span className="mt-1.5 block text-navy-soft">{CONTACT.hours}</span>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 );

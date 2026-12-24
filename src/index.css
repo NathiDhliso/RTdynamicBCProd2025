@@ -6,32 +6,38 @@
   html {
     @apply bg-navy-ground;
     scroll-behavior: smooth;
-    scroll-padding-top: 77px; /* keeps linked sections clear of the sticky header */
+    scroll-padding-top: 88px; /* keeps linked sections clear of the sticky header */
   }
 
   body {
-    @apply overflow-x-clip font-sans text-[1.0625rem] leading-relaxed text-navy antialiased;
+    @apply overflow-x-clip font-sans text-[1.0625rem] leading-[1.65] text-navy antialiased;
   }
 
+  /* Light, large and calm. The size does the work, so headings never need weight. */
   h1,
-  h2 {
-    @apply font-medium;
-    letter-spacing: -0.025em;
+  h2,
+  h3 {
+    @apply font-serif font-light;
+    font-variant-numeric: lining-nums;
     text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.1rem);
-    line-height: 1.05;
+    font-size: clamp(2.7rem, 1.45rem + 4.4vw, 5.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
   }
 
   h2 {
-    font-size: clamp(1.85rem, 1.4rem + 1.7vw, 2.75rem);
-    line-height: 1.12;
+    font-size: clamp(2.2rem, 1.55rem + 2.2vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
   }
 
   h3 {
-    @apply text-[1.35rem] font-medium leading-snug tracking-tight;
+    font-size: clamp(1.6rem, 1.4rem + 0.6vw, 1.95rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
 
   p {
@@ -39,7 +45,7 @@
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-[3px] outline-navy-hover;
+    @apply outline outline-2 outline-offset-4 outline-navy-hover;
   }
 
   [tabindex='-1']:focus {
@@ -50,64 +56,83 @@
 @layer components {
   .wrap {
     @apply mx-auto;
-    width: min(1240px, 100% - 40px);
+    width: min(1320px, 100% - 2 * clamp(22px, 5.6vw, 88px));
+  }
+
+  /* The one grid of the site. Section headings take .col-lead and everything they introduce
+     takes .col-main, so every page hangs from the same two vertical lines. */
+  .grid-12 {
+    @apply grid grid-cols-1 gap-y-10 lg:grid-cols-12;
+    column-gap: clamp(20px, 2.2vw, 32px);
+  }
+
+  .col-lead {
+    @apply lg:col-span-5 lg:pr-8;
+  }
+
+  .col-main {
+    @apply lg:col-span-7 lg:col-start-6;
   }
 
   .section {
+    padding-block: clamp(84px, 11.5vw, 176px);
+  }
+
+  .section-pale {
     @apply bg-navy-pale;
-    padding-block: clamp(72px, 8.5vw, 124px);
-  }
-
-  /* Heading on the left, one supporting sentence on the right */
-  .section-top {
-    @apply grid items-end gap-x-14 gap-y-6 md:grid-cols-[5fr_7fr];
-    margin-bottom: clamp(36px, 4vw, 56px);
-  }
-
-  .section-top > p {
-    @apply max-w-[36em] text-lg text-navy-soft;
   }
 
   .page-intro {
-    padding-block: clamp(56px, 8vw, 112px);
+    padding-block: clamp(72px, 10vw, 152px) clamp(84px, 11vw, 168px);
   }
 
-  .page-intro p {
-    @apply mt-6 max-w-[35em] text-[1.2rem] text-navy-soft;
+  .lead {
+    @apply text-navy-soft;
+    font-size: clamp(1.1rem, 1.04rem + 0.3vw, 1.28rem);
+    line-height: 1.6;
+  }
+
+  .small {
+    @apply text-[0.94rem] leading-normal text-navy-soft;
   }
 
   /* Calls to action: solid navy is the darkest thing on the page */
   .btn {
-    @apply inline-flex min-h-[52px] items-center justify-center rounded border border-navy bg-navy px-[26px] py-3 text-center text-base font-medium leading-tight text-white transition-colors duration-200 hover:border-navy-hover hover:bg-navy-hover disabled:cursor-wait disabled:opacity-70;
+    @apply inline-flex min-h-[58px] items-center justify-center border border-navy bg-navy px-9 py-3 text-center text-base font-medium leading-tight tracking-[0.01em] text-white transition-colors duration-300 hover:border-navy-hover hover:bg-navy-hover disabled:cursor-wait disabled:opacity-70;
   }
 
   .btn-outline {
-    @apply border-navy-line bg-navy-ground text-navy hover:border-navy hover:bg-white;
+    @apply border-navy-line bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-white;
   }
 
   .link {
-    @apply font-semibold text-navy underline decoration-[#8CA0BD] underline-offset-[5px] transition-colors duration-200 hover:decoration-navy;
+    @apply font-medium text-navy underline decoration-[#8CA0BD] decoration-1 underline-offset-[7px] transition-colors duration-300 hover:decoration-navy;
   }
 
-  /* Forms */
+  /* Forms: one line to write on, as on good stationery */
   .label {
-    @apply mb-1.5 block font-medium;
+    @apply block text-[0.94rem] text-navy-soft;
   }
 
   .field {
-    @apply min-h-[50px] w-full rounded border border-navy-line bg-white px-3.5 py-2.5 text-[1.0625rem] text-navy placeholder:text-[#5A6E8E] aria-[invalid=true]:border-danger;
+    @apply min-h-[52px] w-full rounded-none border-0 border-b border-navy-line bg-transparent px-0 py-2.5 text-[1.15rem] text-navy transition-[border-color,box-shadow] duration-200 placeholder:text-[#50658A] hover:border-navy focus:border-navy focus:shadow-[0_1px_0_0_#0A2342] focus:outline-none aria-[invalid=true]:border-danger;
+  }
+
+  select.field {
+    @apply cursor-pointer appearance-none bg-no-repeat pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%230A2342'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 2px center;
   }
 
   .field-error {
-    @apply mt-1.5 text-[0.95rem] leading-snug text-danger;
+    @apply mt-2 text-[0.95rem] leading-snug text-danger;
   }
 
-  .form-card {
-    @apply rounded border border-navy-rule bg-white;
-    padding: clamp(24px, 3vw, 40px);
+  /* Radio buttons shown as a ruled list */
+  .choices {
+    @apply grid gap-x-8 sm:grid-cols-2;
   }
 
-  /* Radio buttons shown as large tappable options */
   .choice {
     @apply relative;
   }
@@ -117,7 +142,12 @@
   }
 
   .choice span {
-    @apply flex min-h-[46px] items-center rounded border border-navy-line bg-navy-pale px-[18px] py-2 leading-snug;
+    @apply flex h-full min-h-[56px] items-center gap-4 border-b border-navy-rule py-3 leading-snug transition-colors duration-200;
+  }
+
+  .choice span::before {
+    content: '';
+    @apply h-[17px] w-[17px] flex-none rounded-full border border-navy-line transition-shadow duration-200;
   }
 
   .choice input:hover + span {
@@ -125,33 +155,44 @@
   }
 
   .choice input:checked + span {
-    @apply border-navy bg-navy text-white;
+    @apply border-navy font-medium;
+  }
+
+  .choice input:checked + span::before {
+    @apply border-navy bg-navy;
+    box-shadow: inset 0 0 0 3.5px #f6f9fc;
   }
 
   .choice input:focus-visible + span {
-    @apply outline outline-2 outline-offset-[3px] outline-navy-hover;
+    @apply outline outline-2 outline-offset-2 outline-navy-hover;
   }
 
-  .choice input[aria-invalid='true'] + span {
+  .choice input[aria-invalid='true'] + span::before {
     @apply border-danger;
   }
 
   /* Common questions */
   .faq summary {
-    @apply flex cursor-pointer list-none justify-between gap-5 py-[22px] text-[1.15rem] font-medium;
+    @apply flex cursor-pointer list-none items-center justify-between gap-8 py-7 font-serif;
+    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.55rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
 
   .faq summary::-webkit-details-marker {
     display: none;
   }
 
+  /* A fine plus that loses its upright when the answer is open */
   .faq summary::after {
-    content: '+';
-    @apply text-2xl leading-none;
+    content: '';
+    @apply h-[15px] w-[15px] flex-none;
+    background: linear-gradient(#0a2342, #0a2342) center / 100% 1px no-repeat,
+      linear-gradient(#0a2342, #0a2342) center / 1px 100% no-repeat;
   }
 
   .faq details[open] summary::after {
-    content: '\2212';
+    background: linear-gradient(#0a2342, #0a2342) center / 100% 1px no-repeat;
   }
 }
 
@@ -159,9 +200,9 @@
    colour as the page and the masks fade its edges, so it never shows a frame. */
 .background-animation {
   position: absolute;
-  bottom: 10%;
+  bottom: 8%;
   left: 50%;
-  height: 56%;
+  height: 46%;
   aspect-ratio: 16 / 9;
   max-width: none;
   object-fit: cover;
@@ -178,8 +219,8 @@
   .background-animation {
     bottom: 0;
     left: auto;
-    right: -27vw;
-    height: 92%;
+    right: -30vw;
+    height: min(92%, 57vw);
     transform: none;
   }
 }

@@ -19,7 +19,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
       'Meet Rabelani Neluheni, CA(SA) and Tshephisho Ntsoane, CA(SA), the founders of RT Dynamic Business Consulting in Midrand.',
   },
   '/contact': {
-    title: 'Get a free consultation',
+    title: 'Request a consultation',
     description: 'Tell us what you need help with. We reply within 24 hours and the first consultation is free.',
   },
   '/questionnaire': {

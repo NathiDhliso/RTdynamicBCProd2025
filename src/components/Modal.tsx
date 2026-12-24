@@ -27,22 +27,22 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
         // A click on the dialog itself, not its contents, is a click on the backdrop
         if (event.target === event.currentTarget) onClose();
       }}
-      className="max-h-[85vh] w-[min(42rem,calc(100%-40px))] rounded bg-white p-0 text-navy backdrop:bg-navy/40"
+      className="max-h-[85vh] w-[min(42rem,calc(100%-40px))] bg-navy-pale p-0 text-navy backdrop:bg-navy/40"
     >
-      <div className="p-6 sm:p-9">
+      <div className="p-7 sm:p-12">
         <div className="mb-5 flex items-start justify-between gap-6">
-          <h2 id={titleId} className="text-3xl">
+          <h2 id={titleId} className="!text-[2.2rem]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded border border-navy-line px-4 text-base font-medium"
+            className="min-h-[44px] text-base font-medium underline decoration-1 underline-offset-[7px]"
           >
             Close
           </button>
         </div>
-        <div className="space-y-4 text-navy-soft [&_h3]:pt-2 [&_h3]:text-navy">{children}</div>
+        <div className="space-y-4 text-navy-soft [&_h3]:pt-4 [&_h3]:!text-[1.4rem] [&_h3]:text-navy">{children}</div>
       </div>
     </dialog>
   );

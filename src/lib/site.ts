@@ -13,7 +13,7 @@ export const CONTACT = {
 
 /** The two calls to action, worded the same way everywhere. */
 export const CTA = {
-  consultation: 'Get a free consultation',
+  consultation: 'Request a consultation',
   healthCheck: 'Take the Business Health Check',
 } as const;
 
