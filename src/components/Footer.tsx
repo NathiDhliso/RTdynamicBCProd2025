@@ -1,86 +1,76 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Mail, Phone, MapPin, Linkedin, Twitter } from 'lucide-react';
+import Modal from '@/components/Modal';
+import { CONTACT, SERVICES } from '@/lib/site';
+
+const linkClass = 'inline-block py-1.5 transition-colors duration-200 hover:text-navy';
 
 const Footer: React.FC = () => {
+  const [openModal, setOpenModal] = useState<'privacy' | 'terms' | null>(null);
+  const closeModal = () => setOpenModal(null);
+
   return (
-    <footer className="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white border-t border-slate-700/30">
-      <div className="container mx-auto px-8 sm:px-10 lg:px-16 xl:px-20 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          {/* Company Info */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center space-x-3 mb-6">
-              <Building2 className="h-8 w-8 text-emerald-300" strokeWidth={1.5} />
-              <span className="text-2xl font-light text-white" style={{ fontWeight: 300 }}>RT Dynamic</span>
-            </div>
-            <p className="text-slate-400 mb-6 leading-relaxed font-light" style={{ fontWeight: 300, lineHeight: '1.6' }}>
-              Transforming businesses through strategic consulting and innovative solutions. 
-              We partner with organizations to unlock their full potential and drive sustainable growth.
-            </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-slate-400 hover:text-emerald-300 transition-colors">
-                <Linkedin className="h-5 w-5" strokeWidth={1.5} />
-              </a>
-              <a href="#" className="text-slate-400 hover:text-emerald-300 transition-colors">
-                <Twitter className="h-5 w-5" strokeWidth={1.5} />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-light text-white mb-6" style={{ fontWeight: 300 }}>Quick Links</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/about" className="text-slate-400 hover:text-emerald-300 transition-colors font-light" style={{ fontWeight: 300 }}>
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-slate-400 hover:text-emerald-300 transition-colors font-light" style={{ fontWeight: 300 }}>
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-slate-400 hover:text-emerald-300 transition-colors font-light" style={{ fontWeight: 300 }}>
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link to="/questionnaire" className="text-slate-400 hover:text-emerald-300 transition-colors font-light" style={{ fontWeight: 300 }}>
-                  Get Started
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-light text-white mb-6" style={{ fontWeight: 300 }}>Contact Info</h3>
-            <ul className="space-y-4">
-              <li className="flex items-center space-x-3">
-                <Mail className="h-4 w-4 text-emerald-300" strokeWidth={1.5} />
-                <span className="text-slate-400 font-light" style={{ fontWeight: 300 }}>info@rtdynamicbc.co.za</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Phone className="h-4 w-4 text-emerald-300" strokeWidth={1.5} />
-                <span className="text-slate-400 font-light" style={{ fontWeight: 300 }}>065 892 0000</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <MapPin className="h-4 w-4 text-emerald-300" strokeWidth={1.5} />
-                <span className="text-slate-400 font-light" style={{ fontWeight: 300 }}>1 Diagonal Street, Midrand, South Africa</span>
-              </li>
-            </ul>
-          </div>
-
-        <div className="border-t border-slate-700/30 mt-12 pt-8 text-center">
-          <p className="text-slate-400 font-light" style={{ fontWeight: 300 }}>
-            Professional business consulting and chartered accounting services. 
-            © 2025 RT Dynamic Business Consulting. All rights reserved.
-          </p>
+    <footer className="bg-navy-tint text-base text-navy-soft">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div>
+          <p className="font-semibold text-navy">RT Dynamic Business Consulting</p>
+          <p className="mt-2 max-w-[18rem]">Chartered accountants in Midrand, South Africa.</p>
         </div>
+        <ul>
+          {SERVICES.map((service) => (
+            <li key={service.id}>
+              <Link to={`/services#${service.id}`} className={linkClass}>{service.title}</Link>
+            </li>
+          ))}
+        </ul>
+        <ul>
+          <li><Link to="/about" className={linkClass}>About us</Link></li>
+          <li><Link to="/questionnaire" className={linkClass}>Business Health Check</Link></li>
+          <li><Link to="/#faq" className={linkClass}>Common questions</Link></li>
+          <li><Link to="/contact" className={linkClass}>Contact</Link></li>
+        </ul>
+        <ul>
+          <li>
+            <a href={CONTACT.phone.href} className={linkClass}>{CONTACT.phone.label}</a>
+            {' / '}
+            <a href={CONTACT.secondPhone.href} className={linkClass}>{CONTACT.secondPhone.label}</a>
+          </li>
+          <li><a href={CONTACT.email.href} className={linkClass}>{CONTACT.email.label}</a></li>
+          <li className="py-1.5">{CONTACT.address.label}</li>
+          <li className="py-1.5">{CONTACT.hours}</li>
+        </ul>
       </div>
+
+      {/* The extra space on phones keeps this clear of the fixed action bar */}
+      <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-navy/15 pb-28 pt-5 text-[0.95rem] md:pb-6">
+        <p className="mr-auto">&copy; {new Date().getFullYear()} RT Dynamic Business Consulting</p>
+        <button type="button" onClick={() => setOpenModal('privacy')} className={linkClass}>Privacy policy</button>
+        <button type="button" onClick={() => setOpenModal('terms')} className={linkClass}>Terms of service</button>
       </div>
+
+      <Modal isOpen={openModal === 'privacy'} onClose={closeModal} title="Privacy Policy">
+        <>
+          <p>Your privacy is important to us. This privacy policy explains how we collect, use, and protect your information.</p>
+          <h3>Information We Collect</h3>
+          <p>We collect information you provide directly to us, such as when you contact us or use our services.</p>
+          <h3>How We Use Your Information</h3>
+          <p>We use the information we collect to provide, maintain, and improve our services.</p>
+          <h3>Information Sharing</h3>
+          <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent.</p>
+        </>
+      </Modal>
+
+      <Modal isOpen={openModal === 'terms'} onClose={closeModal} title="Terms of Service">
+        <>
+          <p>By using our services, you agree to these terms. Please read them carefully.</p>
+          <h3>Use of Services</h3>
+          <p>You may use our services only as permitted by law and these terms.</p>
+          <h3>Limitations</h3>
+          <p>We provide our services "as is" and make no warranties about their reliability or availability.</p>
+          <h3>Changes to Terms</h3>
+          <p>We may modify these terms at any time. Continued use of our services constitutes acceptance of the modified terms.</p>
+        </>
+      </Modal>
     </footer>
   );
 };

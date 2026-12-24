@@ -4,20 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#0A2342',
-        secondary: '#F1F5F9',
-        accent: '#007BFF',
-        'text-primary': '#1E293B',
-        'text-secondary': '#64748B',
-        background: '#FFFFFF',
+        // One navy family: the brand navy is the ink, everything else is a tint of it.
+        navy: {
+          DEFAULT: '#0A2342', // text and buttons
+          hover: '#1D3E68',
+          soft: '#40567A', // secondary text, passes AA on every tint below
+          line: '#6A7F9E', // borders of fields and outlined buttons
+          rule: '#C3D0E1', // dividing lines
+          tint: '#D5E0ED',
+          ground: '#E6EDF6', // page background, also baked into the background video
+          pale: '#F6F9FC',
+        },
+        danger: '#A3262B',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
-      },
-      borderRadius: {
-        md: '0.5rem',
-        lg: '0.75rem',
+        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
       },
     },
   },

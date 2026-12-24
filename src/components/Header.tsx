@@ -1,154 +1,107 @@
-import React, { useState } from 'react';
-import { useRef, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useConsultationLink } from '@/hooks/useConsultationLink';
+import { CONTACT, CTA } from '@/lib/site';
+
+const NAVIGATION = [
+  { name: 'Services', href: '/services' },
+  { name: 'About us', href: '/about' },
+  { name: 'Health Check', href: '/questionnaire' },
+  { name: 'Contact', href: '/contact' },
+];
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const logoRef = useRef<HTMLAnchorElement>(null);
+  const consultationLink = useConsultationLink();
 
-  const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
-    { name: 'Contact', href: '/contact' },
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
-
-  // GSAP logo hover animation
   useEffect(() => {
-    if (prefersReducedMotion || !logoRef.current) return;
+    const update = () => setIsScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
-    const logo = logoRef.current;
-    const icon = logo.querySelector('svg');
-    const text = logo.querySelector('span');
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.key]);
 
-    const handleMouseEnter = () => {
-      gsap.to(icon, { 
-        rotation: 360, 
-        duration: 0.6, 
-        ease: 'back.out(1.7)' 
-      });
-      gsap.to(text, { 
-        scale: 1.05, 
-        duration: 0.3, 
-        ease: 'power2.out' 
-      });
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
     };
-
-    const handleMouseLeave = () => {
-      gsap.to([icon, text], { 
-        rotation: 0, 
-        scale: 1, 
-        duration: 0.3, 
-        ease: 'power2.out' 
-      });
-    };
-
-    logo.addEventListener('mouseenter', handleMouseEnter);
-    logo.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      logo.removeEventListener('mouseenter', handleMouseEnter);
-      logo.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, [prefersReducedMotion]);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 transition-all duration-300 bg-slate-800/70 backdrop-blur-md border-b border-slate-600/30 shadow-lg">
-      <nav className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link ref={logoRef} to="/" className="flex items-center space-x-3">
-            <img 
-              src={`/Logo.png?v=${Date.now()}`}
-              alt="RT Dynamic Business Consulting Logo" 
-              className="h-10 w-10 object-contain" 
-              style={{ filter: 'drop-shadow(0 1px 2px rgba(16, 185, 129, 0.2))' }}
-            />
-            <span className="text-2xl font-light text-white" style={{ fontWeight: 300 }}>
-              <span className="hidden sm:inline">RT Dynamic Business Consulting</span>
-              <span className="sm:hidden">RT Dynamic BC</span>
-            </span>
-          </Link>
+    <header
+      className={clsx(
+        'sticky top-0 z-40 border-b border-navy-rule transition-colors duration-200',
+        (isScrolled || isMenuOpen) && 'bg-navy-pale'
+      )}
+    >
+      <div className="wrap flex h-[76px] items-center gap-8">
+        <Link to="/" className="mr-auto flex items-center gap-3 font-semibold leading-tight">
+          <img src="/logo-mark.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full" />
+          <span>
+            RT Dynamic
+            <span className="block text-[0.82rem] font-normal text-navy-soft">Business Consulting</span>
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={clsx(
-                  "text-sm font-medium transition-colors font-light",
-                  "hover:text-emerald-300",
-                  isActive(item.href) 
-                    ? "text-emerald-300 border-b-2 border-emerald-300 pb-1" 
-                    : "text-white/90"
-                )} style={{ fontWeight: 300 }}
-              >
-                {item.name}
-              </Link>
-            ))}
-            <Link
-              to="/questionnaire"
-              className="px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-emerald-500 text-slate-900 hover:bg-emerald-400 hover:scale-105 shadow-lg hover:shadow-xl" style={{ fontWeight: 500 }}
+        <nav aria-label="Main" className="hidden gap-7 lg:flex">
+          {NAVIGATION.map((item) => (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              className={({ isActive }) =>
+                clsx(
+                  'underline-offset-8 transition-colors duration-200 hover:text-navy',
+                  isActive ? 'text-navy underline' : 'text-navy-soft'
+                )
+              }
             >
-              Start Consultation
-            </Link>
-          </div>
+              {item.name}
+            </NavLink>
+          ))}
+        </nav>
+        <a href={CONTACT.phone.href} className="hidden text-navy-soft hover:text-navy md:block">
+          {CONTACT.phone.label}
+        </a>
+        <Link to={consultationLink()} className="btn hidden min-h-[44px] px-[18px] py-2 md:inline-flex">
+          {CTA.consultation}
+        </Link>
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          className="min-h-[44px] rounded border border-navy-line px-4 text-base font-medium lg:hidden"
+        >
+          {isMenuOpen ? 'Close' : 'Menu'}
+        </button>
+      </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 transition-colors text-white hover:text-emerald-300"
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="md:hidden mt-4 pb-4 border-t border-slate-700/30 bg-slate-800/20 backdrop-blur-sm rounded-b-2xl"
-          >
-            <div className="flex flex-col space-y-3 pt-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={clsx(
-                    "text-sm font-medium transition-colors font-light",
-                    "hover:text-emerald-300",
-                    isActive(item.href) 
-                      ? "text-emerald-300" 
-                      : "text-white/90"
-                  )} style={{ fontWeight: 300 }}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <Link
-                to="/questionnaire"
-                onClick={() => setIsMenuOpen(false)}
-                className="px-6 py-3 rounded-xl font-medium transition-all duration-300 text-center bg-emerald-500 text-slate-900 hover:bg-emerald-400 shadow-lg hover:shadow-xl" style={{ fontWeight: 500 }}
-              >
-                Start Consultation
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </nav>
+      {isMenuOpen && (
+        <nav id="mobile-menu" aria-label="Main" className="wrap pb-6 lg:hidden">
+          {NAVIGATION.map((item) => (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              className="flex min-h-[50px] items-center border-b border-navy-rule aria-[current=page]:font-semibold"
+            >
+              {item.name}
+            </NavLink>
+          ))}
+          <Link to={consultationLink()} className="btn mt-5 w-full">
+            {CTA.consultation}
+          </Link>
+        </nav>
+      )}
     </header>
   );
 };

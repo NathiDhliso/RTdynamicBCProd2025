@@ -1,49 +1,53 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import BackgroundAnimation from '@/components/BackgroundAnimation';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import MobileCtaBar from '@/components/MobileCtaBar';
+import ScrollManager from '@/components/ScrollManager';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
 import ContactPage from '@/pages/ContactPage';
 import QuestionnairePage from '@/pages/QuestionnairePage';
+import NotFoundPage from '@/pages/NotFoundPage';
 import DebugPanel from '@/components/DebugPanel';
-import { pageTransition } from '@/lib/animations';
+
+const Pages: React.FC = () => {
+  const { pathname } = useLocation();
+
+  return (
+    <main id="content" key={pathname} tabIndex={-1} className="flex-1">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/questionnaire" element={<QuestionnairePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </main>
+  );
+};
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen">
+      <BackgroundAnimation />
+      <div className="flex min-h-screen flex-col">
+        <a
+          href="#content"
+          className="btn absolute left-4 top-3 z-50 -translate-y-24 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <Header />
-        <Routes>
-          <Route path="/" element={
-            <motion.div {...pageTransition}>
-              <HomePage />
-            </motion.div>
-          } />
-          <Route path="/about" element={
-            <motion.div {...pageTransition}>
-              <AboutPage />
-            </motion.div>
-          } />
-          <Route path="/services" element={
-            <motion.div {...pageTransition}>
-              <ServicesPage />
-            </motion.div>
-          } />
-          <Route path="/contact" element={
-            <motion.div {...pageTransition}>
-              <ContactPage />
-            </motion.div>
-          } />
-          <Route path="/questionnaire" element={
-            <motion.div {...pageTransition}>
-              <QuestionnairePage />
-            </motion.div>
-          } />
-        </Routes>
-        {(import.meta.env.DEV || import.meta.env.VITE_SHOW_DEBUG_PANEL === 'true') && <DebugPanel />}
+        <Pages />
+        <Footer />
+        <MobileCtaBar />
       </div>
+      <ScrollManager />
+      {(import.meta.env.DEV || import.meta.env.VITE_SHOW_DEBUG_PANEL === 'true') && <DebugPanel />}
     </Router>
   );
 }

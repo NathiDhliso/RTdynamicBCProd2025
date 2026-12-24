@@ -1,37 +1,57 @@
 import { z } from 'zod';
 
-export const contactFormSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  email: z.string().email('Invalid email address'),
-  subject: z.string().min(1, 'Subject is required'),
-  message: z.string().min(10, 'Message must be at least 10 characters long'),
+// These rules match the ones on the server (aws-lambda-backend/functions/*/validation.js),
+// so a form that passes here is not turned away after it has been filled in.
+
+const required = (message: string) => z.string().trim().min(1, message);
+const email = z
+  .string()
+  .trim()
+  .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Enter an email address we can reply to, such as name@company.co.za.');
+
+export const consultationSchema = z.object({
+  topic: z.string(),
+  name: required('Enter your name so we know who to reply to.').max(100, 'Use 100 characters or fewer.'),
+  email,
+  note: z.string().max(1800, 'Use 1,800 characters or fewer.'),
 });
 
 export const businessHealthCheckSchema = z.object({
-  // Step 1: Company Information
-  entityType: z.string().min(1, 'Entity type is required'),
-  annualRevenue: z.string().min(1, 'Annual revenue is required'),
-  companyName: z.string().min(1, 'Company name is required'),
-  industry: z.string().min(1, 'Industry is required'),
-  
-  // Step 2: Operational Complexity
-  hasEmployees: z.string().min(1, 'Please specify if you have employees'),
-  employeeCount: z.string().optional(),
-  managesStock: z.string().min(1, 'Please specify if you manage stock/inventory'),
-  dealsForeignCurrency: z.string().min(1, 'Please specify if you deal in foreign currency'),
-  
-  // Step 3: Compliance (conditional for Pty Ltd only)
-  taxComplexity: z.string().optional(),
-  auditRequirements: z.string().optional(),
-  regulatoryReporting: z.string().optional(),
-  
-  // Step 4: Goals & Contact
-  primaryGoal: z.string().min(1, 'Primary goal is required'),
-  businessChallenges: z.string().min(10, 'Please provide more details about your business challenges'),
-  contactName: z.string().min(1, 'Contact name is required'),
-  email: z.string().email('Invalid email address'),
-  phoneNumber: z.string().min(1, 'Phone number is required'),
+  // Step 1: company
+  entityType: required('Choose the type of business.'),
+  annualRevenue: required('Choose the closest range.'),
+  companyName: required('Enter the name of the business.').max(200, 'Use 200 characters or fewer.'),
+  industry: required('Choose the closest industry.'),
+
+  // Step 2: operations
+  hasEmployees: required('Choose yes or no.'),
+  employeeCount: required('Choose the number of employees.'),
+  managesStock: required('Choose yes or no.'),
+  dealsForeignCurrency: required('Choose yes or no.'),
+
+  // Step 3: compliance, private companies only
+  taxComplexity: required('Choose the closest match.'),
+  auditRequirements: required('Choose the closest match.'),
+  regulatoryReporting: required('Choose the closest match.'),
+
+  // Step 4: goals and contact
+  primaryGoal: required('Choose your main goal.'),
+  businessChallenges: z.string().max(1000, 'Use 1,000 characters or fewer.'),
+  contactName: required('Enter your name.').max(100, 'Use 100 characters or fewer.'),
+  email,
+  phoneNumber: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9\s\-()]{7,20}$/, 'Enter a phone number using digits only, such as 065 892 0000.'),
 });
 
-export type ContactFormData = z.infer<typeof contactFormSchema>;
+export type ConsultationData = z.infer<typeof consultationSchema>;
 export type BusinessHealthCheckData = z.infer<typeof businessHealthCheckSchema>;
+
+/** Turns one field of a schema into a react-hook-form rule. */
+export const fieldRule = (field: z.ZodType) => ({
+  validate: (value: unknown) => {
+    const result = field.safeParse(value ?? ''); // an unanswered choice has no value at all
+    return result.success || result.error.issues[0].message;
+  },
+});

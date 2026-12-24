@@ -100,7 +100,7 @@ export const validateContactForm = (data) => {
   // Check for potential spam patterns
   const spamPatterns = [
     /\b(viagra|cialis|casino|lottery|winner|congratulations)\b/i,
-    /\b(click here|act now|limited time|urgent)\b/i,
+    /\b(click here|act now|limited time)\b/i,
     /(http:\/\/|https:\/\/|www\.).*\.(tk|ml|ga|cf)/i // Suspicious domains
   ];
   
@@ -178,7 +178,7 @@ export const isValidEmail = (email) => {
 export const containsSpam = (text) => {
   const spamPatterns = [
     /\b(viagra|cialis|casino|lottery|winner|congratulations)\b/i,
-    /\b(click here|act now|limited time|urgent)\b/i,
+    /\b(click here|act now|limited time)\b/i,
     /(http:\/\/|https:\/\/|www\.).*\.(tk|ml|ga|cf)/i
   ];
   
