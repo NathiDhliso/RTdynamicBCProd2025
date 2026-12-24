@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import QuestionStep from '@/components/questionnaire/QuestionStep';
-import { calculateQuote } from '@/hooks/useQuote';
 import { SubmitError, submitForm } from '@/lib/api';
 import { answersToSend, stepsFor } from '@/lib/healthCheck';
 import { CONTACT } from '@/lib/site';
@@ -56,7 +55,7 @@ const QuestionnairePage: React.FC = () => {
     setSendError('');
     const payload = answersToSend(useQuestionnaireStore.getState().answers);
     try {
-      await submitForm('/api/questionnaire', { ...payload, quoteDetails: calculateQuote(payload) });
+      await submitForm('/api/questionnaire', payload);
     } catch (error) {
       setSendError(error instanceof SubmitError ? error.message : 'Something went wrong and this was not sent.');
       if (!(error instanceof SubmitError)) console.error(error);

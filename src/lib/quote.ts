@@ -1,7 +1,6 @@
-import { useMemo } from 'react';
-import { BusinessHealthCheckData } from '@/lib/schemas';
+import type { BusinessHealthCheckData } from './schemas.js';
 
-// Base pricing structure matching backend calculations
+// Base pricing structure
 const BASE_SERVICES = {
   'Sole Proprietor': 800,
   'Partnership': 1200,
@@ -64,7 +63,7 @@ const getPayrollCost = (hasEmployees: string | undefined, employeeCount: string 
     return PAYROLL_PRICING[employeeCount as keyof typeof PAYROLL_PRICING] || 0;
 };
 
-// Complexity modifiers matching backend logic
+// Complexity modifiers
 const COMPLEXITY_MODIFIERS = {
   'Payroll Management': 1.15,
   'Inventory Management': 1.20,
@@ -197,9 +196,3 @@ export const calculateQuote = (formData: Partial<BusinessHealthCheckData>) => {
         };
     }
 }
-
-
-export const useQuote = (formData: Partial<BusinessHealthCheckData>) => {
-    const quoteDetails = useMemo(() => calculateQuote(formData), [formData]);
-    return { ...quoteDetails };
-};

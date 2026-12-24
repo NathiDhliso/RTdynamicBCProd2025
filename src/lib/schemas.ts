@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// These rules match the ones on the server (aws-lambda-backend/functions/*/validation.js),
+// The pages and the form sender in /api both use these rules,
 // so a form that passes here is not turned away after it has been filled in.
 
 const required = (message: string) => z.string().trim().min(1, message);
@@ -10,7 +10,7 @@ const email = z
   .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Enter an email address we can reply to, such as name@company.co.za.');
 
 export const consultationSchema = z.object({
-  topic: z.string(),
+  topic: z.string().max(100),
   name: required('Enter your name so we know who to reply to.').max(100, 'Use 100 characters or fewer.'),
   email,
   note: z.string().max(1800, 'Use 1,800 characters or fewer.'),

@@ -41,14 +41,8 @@ const ConsultationForm: React.FC = () => {
 
   const onSubmit = async (data: ConsultationData) => {
     setSendError('');
-    const subject = data.topic || 'Not sure yet';
     try {
-      await submitForm('/api/contact', {
-        name: data.name.trim(),
-        email: data.email.trim(),
-        subject: `Free consultation: ${subject}`,
-        message: `Help needed with: ${subject}\n\n${data.note.trim() || 'No note was added.'}`,
-      });
+      await submitForm('/api/contact', data);
       setSent(data);
     } catch (error) {
       setSendError(error instanceof SubmitError ? error.message : 'Something went wrong and this was not sent.');

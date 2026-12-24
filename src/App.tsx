@@ -11,7 +11,6 @@ import ServicesPage from '@/pages/ServicesPage';
 import ContactPage from '@/pages/ContactPage';
 import QuestionnairePage from '@/pages/QuestionnairePage';
 import NotFoundPage from '@/pages/NotFoundPage';
-import DebugPanel from '@/components/DebugPanel';
 
 const Pages: React.FC = () => {
   const { pathname } = useLocation();
@@ -47,7 +46,6 @@ function App() {
         <MobileCtaBar />
       </div>
       <ScrollManager />
-      {(import.meta.env.DEV || import.meta.env.VITE_SHOW_DEBUG_PANEL === 'true') && <DebugPanel />}
     </Router>
   );
 }

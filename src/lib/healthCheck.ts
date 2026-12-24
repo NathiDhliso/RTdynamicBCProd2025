@@ -1,4 +1,4 @@
-import type { BusinessHealthCheckData } from '@/lib/schemas';
+import type { BusinessHealthCheckData } from './schemas.js';
 
 type FieldName = keyof BusinessHealthCheckData;
 type Answers = Partial<BusinessHealthCheckData>;
@@ -7,7 +7,7 @@ export interface Question {
   name: FieldName;
   label: string;
   kind: 'choice' | 'select' | 'text' | 'textarea';
-  /** The values are what the server accepts, so change the labels only. */
+  /** The quote is worked out from the values, so change the labels only. */
   options?: { value: string; label: string }[];
   type?: 'email' | 'tel';
   autoComplete?: string;
@@ -174,7 +174,7 @@ export const STEPS: Step[] = [
 
 export const stepsFor = (answers: Answers) => STEPS.filter((step) => step.when?.(answers) ?? true);
 
-/** The answers to send: only questions that were asked, in the shape the server expects. */
+/** The answers to send: questions that were not asked are left blank. */
 export const answersToSend = (answers: Answers): BusinessHealthCheckData => {
   const result = {} as BusinessHealthCheckData;
   for (const step of STEPS) {
@@ -183,7 +183,5 @@ export const answersToSend = (answers: Answers): BusinessHealthCheckData => {
       result[question.name] = asked ? (answers[question.name] ?? '').trim() : '';
     }
   }
-  // The server needs at least 10 characters here
-  result.businessChallenges = `Main challenge: ${result.businessChallenges || 'not given'}`;
   return result;
 };
