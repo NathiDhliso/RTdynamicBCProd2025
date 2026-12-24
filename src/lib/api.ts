@@ -14,9 +14,10 @@ const apiBaseUrl = (): string => {
 
 /** Sends a form to the server. Throws a SubmitError if it did not arrive. */
 export const submitForm = async (path: string, payload: unknown): Promise<void> => {
+  const url = `${apiBaseUrl()}${path}`;
   let response: Response;
   try {
-    response = await fetch(`${apiBaseUrl()}${path}`, {
+    response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
